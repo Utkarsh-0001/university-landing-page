@@ -1,0 +1,17 @@
+{
+  "university": "Amity University",
+  "courses": [
+    {
+      "name": "B.Tech \u2014 Computer Science",
+      "feeRange": "1,80,000 - 3,50,000 per year"
+    },
+    {
+      "name": "B.Tech \u2014 IT",
+      "feeRange": "1,50,000 - 3,00,000 per year"
+    },
+    {
+      "name": "MBA \u2014 Finance",
+      "feeRange": "1,60,000 - 3,20,000 per year"
+    }
+  ]
+}

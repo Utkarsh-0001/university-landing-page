@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lovely Professional University — Apply</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container" style="text-align:left;display:flex;gap:16px;align-items:center;">
+      <img src="assets/logo-lpu.png" alt="LPU logo" class="logo" style="height:72px"/>
+      <div>
+        <h1>Lovely Professional University (LPU)</h1>
+        <p class="lead">One of India’s largest private universities — strong industry ties, modern campus and excellent placements.</p>
+      </div>
+    </div>
+
+    <div class="container" style="margin-top:16px;text-align:center;">
+      <div class="ctas" style="justify-content:center">
+        <button class="btn" data-fees="api/fees-lpu.json">Check Course-wise Fees</button>
+        <a class="btn outline" href="assets/LPU-Brochure.pdf" target="_blank" download>Download Brochure</a>
+        <button class="btn primary" onclick="document.getElementById('lead-form').scrollIntoView({behavior:'smooth'})">Apply Now</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="info" style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+      <img src="assets/lpu-campus.jpg" alt="LPU campus" style="width:320px;border-radius:8px;object-fit:cover"/>
+      <div style="flex:1">
+        <h2>Overview</h2>
+        <p>Lovely Professional University (LPU), Punjab — multidisciplinary programs across Engineering, Management, Sciences, Law, Design and more. Large campus, modern labs and strong placement ecosystem.</p>
+
+        <h3>Popular Courses</h3>
+        <ul>
+          <li>B.Tech — Computer Science, Electronics & Communication, Mechanical</li>
+          <li>MBA — Finance, Marketing, HR, Analytics</li>
+          <li>M.Sc — Data Science, Cyber Security</li>
+        </ul>
+
+        <h3>Placements & Facilities</h3>
+        <p>Average package across top branches: ~₹6–8 LPA. Dedicated placement cell, internships, incubator, hostels, sports & research labs.</p>
+      </div>
+    </section>
+
+    <section id="lead-form" class="form-section">
+      <h2>Apply / Request Brochure</h2>
+      <form id="form1" class="lead" onsubmit="return false;">
+        <div class="row">
+          <input name="fullName" placeholder="Full Name" required />
+          <input name="email" type="email" placeholder="Email" required />
+        </div>
+        <div class="row">
+          <input name="phone" placeholder="Phone (10 digits)" pattern="\\d{10}" required />
+          <input name="state" placeholder="State" required />
+        </div>
+        <div class="row">
+          <select name="course" required>
+            <option value="">Course Interested</option>
+            <option value="B.Tech CSE">B.Tech — Computer Science</option>
+            <option value="B.Tech ECE">B.Tech — ECE</option>
+            <option value="MBA Analytics">MBA — Analytics</option>
+            <option value="M.Sc Data Science">M.Sc — Data Science</option>
+          </select>
+          <select name="intake" required>
+            <option value="">Intake Year</option>
+            <option>2025</option>
+            <option>2026</option>
+          </select>
+        </div>
+        <label class="consent"><input name="consent" type="checkbox" required /> I agree to be contacted by LPU</label>
+
+        <div class="form-actions">
+          <button id="submit1" class="btn primary">Submit</button>
+          <div id="msg1" class="form-msg" aria-live="polite"></div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-inner">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modal-content"></div>
+    </div>
+    <div class="modal-backdrop" onclick="closeModal()"></div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    initLanding({
+      formSelector: '#form1',
+      submitBtn: '#submit1',
+      messageEl: '#msg1',
+      pipedreamUrl: 'REPLACE_WITH_PIPEDREAM_URL',
+      campus: 'Lovely Professional University',
+      feesAttr: '[data-fees]'
+    });
+  </script>
+</body>
+</html>

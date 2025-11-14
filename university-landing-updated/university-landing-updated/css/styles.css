@@ -1,0 +1,48 @@
+:root{
+  --max-width: 1000px;
+  --accent: #2c6bed;
+  --muted: #666;
+  --bg: #f9fbff;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Arial; margin:0; background:var(--bg); color:#222; line-height:1.5}
+.container{max-width:var(--max-width); margin:0 auto; padding:20px}
+.hero{background:white; padding:40px 20px; border-bottom:1px solid #eee; text-align:center}
+.hero.alt{background:linear-gradient(90deg,#fff 0%,#f7f9ff 100%)}
+.logo{height:56px; display:block; margin:0 auto 12px}
+.lead{color:var(--muted); max-width:800px; margin:8px auto 18px}
+.ctas{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+.btn{padding:10px 16px; border-radius:8px; border:1px solid #ddd; background:white; cursor:pointer}
+.btn.primary{background:var(--accent); color:white; border:none}
+.btn.outline{background:transparent; border:1px solid var(--accent); color:var(--accent)}
+
+.info{background:white; margin:18px 0; padding:18px; border-radius:8px}
+.form-section{background:white; padding:18px; border-radius:8px; margin-bottom:24px}
+.lead .row, .lead .row{display:flex; gap:12px; margin-bottom:12px}
+.lead input, .lead select{flex:1; padding:10px; border:1px solid #ddd; border-radius:6px}
+.consent{display:inline-flex; gap:8px; align-items:center; margin-bottom:12px; font-size:14px}
+.form-actions{display:flex; gap:12px; align-items:center}
+.form-msg{font-size:14px; color:var(--muted)}
+
+.modal{display:none; position:fixed; inset:0; align-items:center; justify-content:center; z-index:30}
+.modal[aria-hidden="false"]{display:flex}
+.modal-backdrop{position:absolute; inset:0; background:rgba(0,0,0,0.35)}
+.modal-inner{position:relative; background:white; padding:18px; border-radius:10px; width:90%; max-width:520px; z-index:31}
+.modal-close{position:absolute; right:10px; top:8px; border:none; background:transparent; font-size:18px; cursor:pointer}
+
+@media (max-width:700px){
+  .lead .row{flex-direction:column}
+  .ctas{flex-direction:column}
+  .hero{padding:24px}
+}
+
+
+body {
+    background: url('../assets/bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+.info, .form-section, .hero {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(4px);
+}

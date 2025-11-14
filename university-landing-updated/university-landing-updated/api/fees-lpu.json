@@ -1,0 +1,21 @@
+{
+  "university": "Lovely Professional University",
+  "courses": [
+    {
+      "name": "B.Tech \u2014 Computer Science",
+      "feeRange": "2,20,000 - 4,50,000 per year"
+    },
+    {
+      "name": "B.Tech \u2014 ECE",
+      "feeRange": "1,90,000 - 3,80,000 per year"
+    },
+    {
+      "name": "MBA \u2014 Analytics",
+      "feeRange": "1,80,000 - 3,50,000 per year"
+    },
+    {
+      "name": "M.Sc \u2014 Data Science",
+      "feeRange": "1,20,000 - 2,50,000 per year"
+    }
+  ]
+}

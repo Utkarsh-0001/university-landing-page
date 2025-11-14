@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Amity University — Apply</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="hero alt">
+    <div class="container" style="text-align:left;display:flex;gap:16px;align-items:center;">
+      <img src="assets/logo-amity.png" alt="Amity logo" class="logo" style="height:72px"/>
+      <div>
+        <h1>Amity University</h1>
+        <p class="lead">Private university offering engineering, business and research-focused programs with strong industry connections.</p>
+      </div>
+    </div>
+
+    <div class="container" style="margin-top:16px;text-align:center;">
+      <div class="ctas" style="justify-content:center">
+        <button class="btn" data-fees="api/fees-amity.json">Check Course-wise Fees</button>
+        <a class="btn outline" href="assets/Amity-Brochure.pdf" target="_blank" download>Download Brochure</a>
+        <button class="btn primary" onclick="document.getElementById('lead-form').scrollIntoView({behavior:'smooth'})">Apply Now</button>
+      </div>
+    </div>
+  
+<img src="assets/amity-campus.jpg" style="width:100%;margin-top:20px;border-radius:10px"/>
+</header>
+
+
+  <main class="container">
+    <section class="info">
+      <h2>Overview</h2>
+      <p>Amity University — multidisciplinary programs with a focus on research, placements and industry projects.</p>
+
+      <h3>Courses</h3>
+      <ul>
+        <li>B.Tech — Computer Science, IT</li>
+        <li>MBA — Finance, Operations</li>
+        <li>M.Sc — Data Science</li>
+      </ul>
+
+      <h3>Placements & Facilities</h3>
+      <p>Average placements depend on course; active placement cell and internship programs.</p>
+    </section>
+
+    <section id="lead-form" class="form-section">
+      <h2>Apply / Request Brochure</h2>
+      <form id="form2" class="lead" onsubmit="return false;">
+        <div class="row">
+          <input name="fullName" placeholder="Full Name" required />
+          <input name="email" type="email" placeholder="Email" required />
+        </div>
+        <div class="row">
+          <input name="phone" placeholder="Phone (10 digits)" pattern="\\d{10}" required />
+          <input name="state" placeholder="State" required />
+        </div>
+        <div class="row">
+          <select name="course" required>
+            <option value="">Course Interested</option>
+            <option value="B.Tech CSE">B.Tech — Computer Science</option>
+            <option value="B.Tech IT">B.Tech — IT</option>
+            <option value="MBA Finance">MBA — Finance</option>
+          </select>
+          <select name="intake" required>
+            <option value="">Intake Year</option>
+            <option>2025</option>
+            <option>2026</option>
+          </select>
+        </div>
+        <label class="consent"><input name="consent" type="checkbox" required /> I agree to be contacted by Amity</label>
+
+        <div class="form-actions">
+          <button id="submit2" class="btn primary">Submit</button>
+          <div id="msg2" class="form-msg" aria-live="polite"></div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-inner">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modal-content"></div>
+    </div>
+    <div class="modal-backdrop" onclick="closeModal()"></div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    initLanding({
+      formSelector: '#form2',
+      submitBtn: '#submit2',
+      messageEl: '#msg2',
+      pipedreamUrl: 'REPLACE_WITH_PIPEDREAM_URL',
+      campus: 'Amity University',
+      feesAttr: '[data-fees]'
+    });
+  </script>
+</body>
+</html>
